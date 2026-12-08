@@ -1,6 +1,7 @@
 databases:
   - name: crypto-portfolio-db
     plan: free
+    region: oregon
     databaseName: crypto_portfolio
     user: crypto_user
 
@@ -9,6 +10,7 @@ services:
     name: crypto-portfolio-visualizer
     runtime: docker
     plan: free
+    region: oregon
     healthCheckPath: /actuator/health
     autoDeploy: true
     envVars:
@@ -35,4 +37,4 @@ services:
           name: crypto-portfolio-db
           property: password
       - key: COINGECKO_API_KEY
-        sync: false
+        value: ""

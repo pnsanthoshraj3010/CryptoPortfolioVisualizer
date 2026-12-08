@@ -139,13 +139,14 @@ public class CoinGeckoService {
     public Map<String, Object> refreshMarketQuotes() {
         Instant now = Instant.now();
         Instant lastRefresh = lastManualRefreshAt.get();
+        List<CryptoAsset> assets = assetRepository.findAllByOrderByRankAsc();
         if (now.isBefore(lastRefresh.plusSeconds(refreshCooldownSeconds))) {
-            List<CoinQuoteDto> cached = getMarketCoins("");
-            return buildRefreshMetadata(cached, true);
+            Map<String, CoinQuoteDto> cached = new LinkedHashMap<>();
+            fillFromPriceCache(assets, cached);
+            return buildRefreshMetadata(new ArrayList<>(cached.values()), true);
         }
 
         lastManualRefreshAt.set(now);
-        List<CryptoAsset> assets = assetRepository.findAllByOrderByRankAsc();
         Map<String, CoinQuoteDto> quotes = fetchQuotesForAssets(assets);
         return buildRefreshMetadata(new ArrayList<>(quotes.values()), false);
     }
@@ -294,6 +295,15 @@ public class CoinGeckoService {
         }
 
         // Fill missing or rate-limited entries from PostgreSQL price_cache
+        fillFromPriceCache(assets, result);
+
+        return result;
+    }
+
+    private void fillFromPriceCache(List<CryptoAsset> assets, Map<String, CoinQuoteDto> result) {
+        Map<String, CryptoAsset> assetMap = assets.stream()
+                .collect(Collectors.toMap(CryptoAsset::getCoinId, a -> a, (a, b) -> a));
+
         List<String> missingIds = assets.stream()
                 .map(CryptoAsset::getCoinId)
                 .filter(id -> !result.containsKey(id))
@@ -328,8 +338,6 @@ public class CoinGeckoService {
                 }
             }
         }
-
-        return result;
     }
 
     private void handleHttpFailure(String endpoint, RestClientResponseException ex) {

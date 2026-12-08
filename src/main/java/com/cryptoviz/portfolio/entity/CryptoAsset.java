@@ -22,7 +22,7 @@ public class CryptoAsset {
     @Column(nullable = false, length = 20)
     private String color = "#3b82f6";
 
-    @Column(name = "image_url")
+    @Column(name = "image_url", columnDefinition = "TEXT")
     private String imageUrl;
 
     public String getCoinId() { return coinId; }
