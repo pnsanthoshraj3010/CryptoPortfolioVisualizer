@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transactions — CryptoPulse INR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+
+    <div class="main-wrapper">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main class="page-content">
+        <!-- Summary Strip -->
+        <section class="kpi-grid kpi-grid-3">
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Total Trades Logged</span>
+              <span class="badge badge-blue">Ledger</span>
+            </div>
+            <div class="kpi-value" id="txCountKpi">0</div>
+            <div class="kpi-footer" id="txSplitKpi">0 Buys • 0 Sells</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Gross Buy Volume</span>
+              <span class="badge badge-gain">BUY</span>
+            </div>
+            <div class="kpi-value" id="txBuyVolumeKpi">₹0.00</div>
+            <div class="kpi-footer">Historical capital deployed</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Total Fees Paid</span>
+              <span class="badge badge-neutral">INR</span>
+            </div>
+            <div class="kpi-value" id="txFeesKpi">₹0.00</div>
+            <div class="kpi-footer">Included in FIFO cost basis</div>
+          </article>
+        </section>
+
+        <!-- Transactions Table -->
+        <section class="card animate-in">
+          <div class="card-header">
+            <div class="toolbar" style="width:100%;">
+              <div class="toolbar-filters">
+                <div class="input-with-icon" style="min-width: 210px;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <input type="search" id="txSearchInput" class="input" placeholder="Search notes or coin..." />
+                </div>
+                <select id="txCoinFilter" class="select" style="width:auto;min-width:150px;">
+                  <option value="">All Assets</option>
+                </select>
+                <select id="txTypeFilter" class="select" style="width:auto;min-width:120px;">
+                  <option value="">All Types</option>
+                  <option value="BUY">Buy Only</option>
+                  <option value="SELL">Sell Only</option>
+                </select>
+              </div>
+              <div class="toolbar-filters">
+                <button class="btn btn-secondary btn-sm" id="exportCsvBtn">Export CSV</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Date &amp; Time</th>
+                  <th>Asset</th>
+                  <th>Type</th>
+                  <th class="align-right">Quantity</th>
+                  <th class="align-right">Unit Price (INR)</th>
+                  <th class="align-right">Fee (INR)</th>
+                  <th class="align-right">Total Value</th>
+                  <th>Notes</th>
+                  <th class="align-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="txTableBody">
+                <tr><td colspan="9" class="text-muted">Loading transactions...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Transaction Modal -->
+  <div class="modal-overlay" id="txModal" role="dialog" aria-modal="true" aria-labelledby="txModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="txModalTitle">Log Transaction</h3>
+        <button class="btn btn-ghost btn-icon" id="closeTxModalBtn" aria-label="Close modal">✕</button>
+      </div>
+      <form id="txForm">
+        <div class="modal-body">
+          <input type="hidden" id="txEditId" />
+          <div class="form-grid">
+            <div class="form-group full">
+              <label class="form-label">Transaction Type</label>
+              <div class="segmented" style="width:100%;">
+                <button type="button" class="segmented-btn active" data-txtype="BUY" style="flex:1;">BUY</button>
+                <button type="button" class="segmented-btn" data-txtype="SELL" style="flex:1;">SELL</button>
+              </div>
+            </div>
+
+            <div class="form-group full">
+              <label class="form-label" for="txCoinSelect">Cryptocurrency</label>
+              <select id="txCoinSelect" class="select" required></select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="txQuantity">Quantity</label>
+              <input type="number" step="any" min="0.00000001" id="txQuantity" class="input mono" placeholder="0.05" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="txPrice" style="display:flex;justify-content:space-between;">
+                <span>Price / Unit (INR)</span>
+                <button type="button" id="useLivePriceBtn" style="background:none;border:none;color:#60a5fa;font-size:11px;cursor:pointer;padding:0;">Use Live Price</button>
+              </label>
+              <input type="number" step="any" min="0" id="txPrice" class="input mono" placeholder="0.00" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="txFee">Exchange Fee (INR)</label>
+              <input type="number" step="any" min="0" id="txFee" class="input mono" value="0" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="txExecutedAt">Execution Date &amp; Time</label>
+              <input type="datetime-local" id="txExecutedAt" class="input" required />
+            </div>
+
+            <div class="form-group full">
+              <label class="form-label" for="txNotes">Notes (Optional)</label>
+              <input type="text" id="txNotes" class="input" maxlength="200" placeholder="e.g., Monthly SIP tranche" />
+            </div>
+          </div>
+
+          <div style="margin-top:14px;padding:12px;border-radius:10px;background:var(--bg-input);border:1px solid var(--border-subtle);display:flex;justify-content:space-between;align-items:center;">
+            <span class="text-secondary" style="font-size:12px;">Estimated Net Total (incl. fee)</span>
+            <strong id="txPreviewTotal" class="num" style="font-size:15px;">₹0.00</strong>
+          </div>
+          <div class="form-error" id="txFormError" style="margin-top:8px;"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelTxModalBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveTxBtn">Save Transaction</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="./js/pages/transactions.js"></script>
+</body>
+</html>

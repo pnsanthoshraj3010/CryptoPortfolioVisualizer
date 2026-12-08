@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytics &amp; P/L — CryptoPulse INR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+
+    <div class="main-wrapper">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main class="page-content">
+        <!-- Asset Selection Toolbar -->
+        <section class="card">
+          <div class="toolbar">
+            <div class="toolbar-filters">
+              <label class="form-label" for="analyticsCoinSelect" style="margin:0;">Inspect Asset:</label>
+              <select id="analyticsCoinSelect" class="select" style="width:auto;min-width:210px;"></select>
+            </div>
+            <div class="segmented" id="analyticsTimeframes">
+              <button class="segmented-btn" data-days="7">7D</button>
+              <button class="segmented-btn active" data-days="30">30D</button>
+              <button class="segmented-btn" data-days="90">90D</button>
+              <button class="segmented-btn" data-days="365">1Y</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Asset P/L KPIs -->
+        <section class="kpi-grid">
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Held Position</span>
+              <span class="badge badge-blue" id="anCoinSymbol">—</span>
+            </div>
+            <div class="kpi-value" id="anHeldValue">₹0.00</div>
+            <div class="kpi-footer" id="anHeldQty">0 units</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Weighted Avg Cost</span>
+              <span class="badge badge-neutral">Per Unit</span>
+            </div>
+            <div class="kpi-value" id="anAvgBuy">₹0.00</div>
+            <div class="kpi-footer" id="anLivePrice">Live: ₹0.00</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Unrealised P/L</span>
+              <span class="badge badge-neutral" id="anUnrealisedPctBadge">0.00%</span>
+            </div>
+            <div class="kpi-value" id="anUnrealisedPnl">₹0.00</div>
+            <div class="kpi-footer">Mark-to-market return</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Realised P/L</span>
+              <span class="badge badge-blue">Closed Trades</span>
+            </div>
+            <div class="kpi-value" id="anRealisedPnl">₹0.00</div>
+            <div class="kpi-footer" id="anFeesTotal">Fees paid: ₹0.00</div>
+          </article>
+        </section>
+
+        <!-- Charts Row -->
+        <section class="two-col-grid">
+          <article class="card animate-in">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" id="anPriceChartTitle">Historical INR Price</h2>
+                <p class="card-subtitle">Price trend vs. your weighted-average buy cost</p>
+              </div>
+            </div>
+            <div class="chart-box">
+              <canvas id="coinHistoryChart"></canvas>
+            </div>
+          </article>
+
+          <article class="card animate-in">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Portfolio Realised vs. Unrealised P/L</h2>
+                <p class="card-subtitle">Comparison across all traded assets (INR)</p>
+              </div>
+            </div>
+            <div class="chart-box">
+              <canvas id="pnlComparisonChart"></canvas>
+            </div>
+          </article>
+        </section>
+
+        <!-- Weighted-Average Position Summary -->
+        <section class="card animate-in">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Cost Basis &amp; Position Breakdown</h2>
+              <p class="card-subtitle">Weighted-average cost pool contributing to current unrealised P/L</p>
+            </div>
+            <a href="./transactions.html?action=add" class="btn btn-secondary btn-sm">+ Add Trade</a>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Cost Pool</th>
+                  <th class="align-right">Total Bought</th>
+                  <th class="align-right">Held Qty</th>
+                  <th class="align-right">Avg Unit Cost (incl. Fee)</th>
+                  <th class="align-right">Invested Basis</th>
+                  <th class="align-right">Current Value</th>
+                  <th class="align-right">Unrealised P/L</th>
+                </tr>
+              </thead>
+              <tbody id="fifoLotsBody">
+                <tr><td colspan="7" class="text-muted">Loading position metrics...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="./js/pages/analytics.js"></script>
+</body>
+</html>

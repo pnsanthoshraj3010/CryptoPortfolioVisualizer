@@ -1,0 +1,38 @@
+databases:
+  - name: crypto-portfolio-db
+    plan: free
+    databaseName: crypto_portfolio
+    user: crypto_user
+
+services:
+  - type: web
+    name: crypto-portfolio-visualizer
+    runtime: docker
+    plan: free
+    healthCheckPath: /actuator/health
+    autoDeploy: true
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: DB_HOST
+        fromDatabase:
+          name: crypto-portfolio-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: crypto-portfolio-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: crypto-portfolio-db
+          property: database
+      - key: SPRING_DATASOURCE_USERNAME
+        fromDatabase:
+          name: crypto-portfolio-db
+          property: user
+      - key: SPRING_DATASOURCE_PASSWORD
+        fromDatabase:
+          name: crypto-portfolio-db
+          property: password
+      - key: COINGECKO_API_KEY
+        sync: false

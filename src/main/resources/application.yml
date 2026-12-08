@@ -1,0 +1,54 @@
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: framework
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        same-site: lax
+
+spring:
+  application:
+    name: crypto-portfolio-visualizer
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: false
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  cache:
+    type: caffeine
+    caffeine:
+      spec: maximumSize=500,expireAfterWrite=90s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+app:
+  default-currency: INR
+  coingecko:
+    base-url: ${COINGECKO_BASE_URL:https://api.coingecko.com/api/v3}
+    api-key: ${COINGECKO_API_KEY:}
+    connect-timeout-ms: ${COINGECKO_CONNECT_TIMEOUT_MS:5000}
+    read-timeout-ms: ${COINGECKO_READ_TIMEOUT_MS:8000}
+    rate-limit-cooldown-seconds: ${COINGECKO_RATE_LIMIT_COOLDOWN_SECONDS:60}
+    refresh-cooldown-seconds: ${COINGECKO_REFRESH_COOLDOWN_SECONDS:15}

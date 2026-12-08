@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — CryptoPulse INR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+
+    <div class="main-wrapper">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main class="page-content">
+        <!-- KPI Cards -->
+        <section class="kpi-grid" aria-label="Portfolio Key Metrics">
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Total Balance</span>
+              <div class="kpi-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+              </div>
+            </div>
+            <div class="kpi-value" id="kpiTotalBalance">₹0.00</div>
+            <div class="kpi-footer" id="kpi24hChange">Loading 24h change...</div>
+          </article>
+
+          <article class="kpi-card" style="animation-delay: 40ms;">
+            <div class="kpi-top">
+              <span class="kpi-label">Invested Amount</span>
+              <div class="kpi-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </div>
+            </div>
+            <div class="kpi-value" id="kpiInvested">₹0.00</div>
+            <div class="kpi-footer">Weighted-average cost basis</div>
+          </article>
+
+          <article class="kpi-card" style="animation-delay: 80ms;">
+            <div class="kpi-top">
+              <span class="kpi-label">Current Value</span>
+              <div class="kpi-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+              </div>
+            </div>
+            <div class="kpi-value" id="kpiCurrentValue">₹0.00</div>
+            <div class="kpi-footer" id="kpiAssetCount">0 active assets</div>
+          </article>
+
+          <article class="kpi-card" style="animation-delay: 120ms;">
+            <div class="kpi-top">
+              <span class="kpi-label">Net P/L &amp; Return</span>
+              <div class="kpi-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              </div>
+            </div>
+            <div class="kpi-value" id="kpiNetPnl">₹0.00</div>
+            <div class="kpi-footer" id="kpiReturnSummary">Calculating return...</div>
+          </article>
+        </section>
+
+        <!-- Charts Grid -->
+        <section class="charts-grid">
+          <article class="card animate-in">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Portfolio Performance</h2>
+                <p class="card-subtitle">Market value vs. invested capital in INR</p>
+              </div>
+              <div class="segmented" id="historyTimeframes" role="group" aria-label="Timeframe">
+                <button class="segmented-btn" data-days="7">7D</button>
+                <button class="segmented-btn active" data-days="30">30D</button>
+                <button class="segmented-btn" data-days="90">90D</button>
+                <button class="segmented-btn" data-days="365">1Y</button>
+              </div>
+            </div>
+            <div class="chart-box">
+              <canvas id="portfolioLineChart"></canvas>
+            </div>
+          </article>
+
+          <article class="card animate-in">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Asset Allocation</h2>
+                <p class="card-subtitle">Portfolio weight by INR value</p>
+              </div>
+            </div>
+            <div class="chart-box-sm">
+              <canvas id="allocationDoughnutChart"></canvas>
+            </div>
+            <div class="allocation-legend" id="allocationLegend"></div>
+          </article>
+        </section>
+
+        <!-- Holdings Table -->
+        <section class="card animate-in">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Active Holdings</h2>
+              <p class="card-subtitle">Click any asset to view cost basis &amp; price analytics</p>
+            </div>
+            <div class="toolbar-filters">
+              <a href="./analytics.html" class="btn btn-secondary btn-sm">Detailed P/L</a>
+              <a href="./transactions.html?action=add" class="btn btn-primary btn-sm">+ Add Transaction</a>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Asset</th>
+                  <th class="align-right">Holdings</th>
+                  <th class="align-right">Avg Buy Price</th>
+                  <th class="align-right">Current Price</th>
+                  <th class="align-right">24h</th>
+                  <th class="align-right">Current Value</th>
+                  <th class="align-right">Unrealised P/L</th>
+                  <th class="align-right">Realised P/L</th>
+                </tr>
+              </thead>
+              <tbody id="holdingsTableBody">
+                <tr><td colspan="8" class="text-muted">Loading portfolio holdings...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="./js/pages/dashboard.js"></script>
+</body>
+</html>

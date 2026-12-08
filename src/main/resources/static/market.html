@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cryptocurrency Market — CryptoPulse INR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+
+    <div class="main-wrapper">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main class="page-content">
+        <!-- Market Highlights -->
+        <section class="kpi-grid kpi-grid-3">
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Top 24h Gainer</span>
+              <span class="badge badge-gain">24h</span>
+            </div>
+            <div class="kpi-value" id="marketTopGainer">—</div>
+            <div class="kpi-footer" id="marketTopGainerMeta">Loading market leader...</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Bitcoin (BTC) Price</span>
+              <span class="badge badge-blue">INR</span>
+            </div>
+            <div class="kpi-value" id="marketBtcPrice">—</div>
+            <div class="kpi-footer" id="marketBtcMeta">—</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Tracked Market Coins</span>
+              <span class="badge badge-neutral">CoinGecko Feed</span>
+            </div>
+            <div class="kpi-value" id="marketCoinCount">0</div>
+            <div class="kpi-footer">Live INR quotes &amp; 7D momentum</div>
+          </article>
+        </section>
+
+        <!-- Market Table Card -->
+        <section class="card animate-in">
+          <div class="card-header">
+            <div class="toolbar" style="width:100%;">
+              <div class="toolbar-filters">
+                <div class="input-with-icon" style="min-width: 240px;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <input type="search" id="marketSearchInput" class="input" placeholder="Search coin name or symbol..." />
+                </div>
+                <div class="segmented" id="marketFilterTabs">
+                  <button class="segmented-btn active" data-filter="all">All</button>
+                  <button class="segmented-btn" data-filter="gainers">Gainers</button>
+                  <button class="segmented-btn" data-filter="losers">Losers</button>
+                  <button class="segmented-btn" data-filter="watchlist">Watchlisted</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width:40px;"></th>
+                  <th>#</th>
+                  <th>Coin</th>
+                  <th class="align-right">Price (INR)</th>
+                  <th class="align-right">24h %</th>
+                  <th class="align-right">7d %</th>
+                  <th class="align-right">7D Trend</th>
+                  <th class="align-right">Market Cap</th>
+                  <th class="align-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="marketTableBody">
+                <tr><td colspan="9" class="text-muted">Loading market feed...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="./js/pages/market.js"></script>
+</body>
+</html>

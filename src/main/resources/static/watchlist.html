@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Watchlist — CryptoPulse INR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+
+    <div class="main-wrapper">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main class="page-content">
+        <section class="card animate-in">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Tracked Watchlist &amp; Price Targets</h2>
+              <p class="card-subtitle">Monitor INR price targets before entering positions</p>
+            </div>
+            <div class="toolbar-filters">
+              <select id="addWatchlistSelect" class="select" style="width:auto;min-width:190px;"></select>
+              <button class="btn btn-primary btn-sm" id="addWatchlistBtn">+ Add Coin</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Coin</th>
+                  <th class="align-right">Current Price (INR)</th>
+                  <th class="align-right">24h %</th>
+                  <th class="align-right">7D Trend</th>
+                  <th class="align-right">Target Price (INR)</th>
+                  <th>Alert Status</th>
+                  <th class="align-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="watchlistTableBody">
+                <tr><td colspan="7" class="text-muted">Loading watchlist...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Target Price Modal -->
+  <div class="modal-overlay" id="alertModal" role="dialog" aria-modal="true" aria-labelledby="alertModalTitle">
+    <div class="modal" style="max-width:420px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="alertModalTitle">Edit Price Target</h3>
+        <button class="btn btn-ghost btn-icon" id="closeAlertModalBtn" aria-label="Close">✕</button>
+      </div>
+      <form id="alertForm">
+        <div class="modal-body">
+          <input type="hidden" id="alertCoinId" />
+          <div class="form-grid" style="grid-template-columns:1fr;">
+            <div class="form-group">
+              <label class="form-label" for="alertCondition">Alert Condition</label>
+              <select id="alertCondition" class="select">
+                <option value="ABOVE">Price rises ABOVE target</option>
+                <option value="BELOW">Price drops BELOW target</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="alertTargetPrice">Target Price (INR)</label>
+              <input type="number" step="any" min="0" id="alertTargetPrice" class="input mono" required />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelAlertModalBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Target</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="./js/pages/watchlist.js"></script>
+</body>
+</html>
